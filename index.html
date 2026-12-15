@@ -264,20 +264,28 @@
     modal.addEventListener("click", (e) => {
       if (e.target === modal) modal.classList.remove("active");
     });
+ // Open Tawk.to chat when phone artifact is clicked
+    document.getElementById("phone").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (window.Tawk_API && window.Tawk_API.maximize) {
+        window.Tawk_API.maximize();
+      }
+    });
   </script>
-  <!-- Intergram Live Chat -->
-  <script>
-    window.intergramId = "9197933301";
-    window.intergramCustomizations = {
-      titleClosed: 'Live Chat',
-      titleOpen: 'Process Apostle',
-      introMessage: 'Hello. How can I help?',
-      autoResponse: 'Message received. I will reply as soon as possible.',
-      mainColor: "#8b5e3c",
-      alwaysUseFloatingButton: true
-    };
   </script>
-  <script id="intergram" type="text/javascript" src="https://www.intergram.xyz/js/widget.js"></script>
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6b20e47352c90443ef8c38f7/1k9s7op9f';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
 </body>
 </html>
 </body>
