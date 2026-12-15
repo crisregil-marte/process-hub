@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Process Apostle — Virtual Office</title>
   <style>
-    body { margin: 0; background: #000; }
+    html { background: #000; }
+    body { margin: 0; background: #000; width: 100%; overflow-x: auto; }
     .hub { position: relative; width: 100%; }
     .hub img { width: 100%; display: block; }
     .hotspot {
@@ -24,13 +25,12 @@
     .mobile-dock { display: none; }
 
     @media (max-width: 900px) {
-      body { overflow-x: auto; }
       .hub { width: 900px; min-width: 900px; }
 
       .mobile-dock {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        position: fixed;
+        position: absolute;
         bottom: 24px;
         left: 50%;
         transform: translateX(-50%);
@@ -38,7 +38,7 @@
         background: rgba(0, 0, 0, 0.78);
         padding: 12px;
         border-radius: 24px;
-        z-index: 9999;       
+        z-index: 9999;
       }
       .mobile-dock a {
         display: block;
@@ -62,16 +62,16 @@
 
     <a class="hotspot mailbox" id="mailbox" href="#" title="Email"></a>
     <a class="hotspot sign"    id="sign"    href="#" title="Chat"></a>
-    <a class="hotspot phone"   id="phone"   href="#" title="Audio call"></a>
-    <a class="hotspot door"    id="door"    href="#" title="Video call"></a>
-  </div>
+    <a class="hotspot phone"   id="phone"   title="Audio call"></a>
+    <a class="hotspot door"    id="door"    title="Video call"></a>
 
-  <!-- Mobile quick-access dock -->
-  <div class="mobile-dock">
-    <a id="m-mailbox" href="#" title="Email"><img src="icon-mailbox.jpg" alt="Mailbox"></a>
-    <a id="m-sign"    href="#" title="Chat"><img src="icon-sign.jpg"    alt="Chat"></a>
-    <a id="m-phone"   href="#" title="Audio call"><img src="icon-phone.jpg"   alt="Phone"></a>
-    <a id="m-door"    href="#" title="Video call"><img src="icon-door.jpg"    alt="Door"></a>
+    <!-- Mobile quick-access dock (anchored to image) -->
+    <div class="mobile-dock">
+      <a id="m-mailbox" href="#" title="Email"><img src="icon-mailbox.jpg" alt="Mailbox"></a>
+      <a id="m-sign"    href="#" title="Chat"><img src="icon-sign.jpg"    alt="Chat"></a>
+      <a id="m-phone"   href="#" title="Audio call"><img src="icon-phone.jpg"   alt="Phone"></a>
+      <a id="m-door"    href="#" title="Video call"><img src="icon-door.jpg"    alt="Door"></a>
+    </div>
   </div>
 
   <script>
