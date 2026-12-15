@@ -54,6 +54,65 @@
         object-fit: cover;
       }
     }
+
+    /* Mailbox modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #1a1a1a;
+      color: #f0e6d2;
+      border: 1px solid #5a4632;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+      font-family: system-ui, sans-serif;
+    }
+    .modal-box h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .modal-box input,
+    .modal-box textarea {
+      width: 100%;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: #0f0f0f;
+      color: #f0e6d2;
+      border: 1px solid #5a4632;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    .modal-box textarea { min-height: 90px; resize: vertical; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .modal-actions button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid #5a4632;
+      background: #2a2218;
+      color: #f0e6d2;
+      cursor: pointer;
+    }
+    .modal-actions button[type="submit"] {
+      background: #8b5e3c;
+      border-color: #8b5e3c;
+      color: #fff;
+    }
   </style>
 </head>
 <body>
@@ -62,15 +121,32 @@
 
     <a class="hotspot mailbox" id="mailbox" href="#" title="Email"></a>
     <a class="hotspot sign"    id="sign"    href="#" title="Chat"></a>
-    <a class="hotspot phone"   id="phone"   title="Audio call"></a>
-    <a class="hotspot door"    id="door"    title="Video call"></a>
+    <a class="hotspot phone"   id="phone"   href="#" title="Audio call"></a>
+    <a class="hotspot door"    id="door"    href="#" title="Video call"></a>
 
-    <!-- Mobile quick-access dock (anchored to image) -->
+    <!-- Mobile quick-access dock -->
     <div class="mobile-dock">
       <a id="m-mailbox" href="#" title="Email"><img src="icon-mailbox.png" alt="Mailbox"></a>
       <a id="m-sign"    href="#" title="Chat"><img src="icon-sign.png"    alt="Chat"></a>
       <a id="m-phone"   href="#" title="Audio call"><img src="icon-phone.png"   alt="Phone"></a>
       <a id="m-door"    href="#" title="Video call"><img src="icon-door.png"    alt="Door"></a>
+    </div>
+  </div>
+
+  <!-- Mailbox modal -->
+  <div class="modal-overlay" id="mailboxModal">
+    <div class="modal-box">
+      <h2>Leave a Message</h2>
+      <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="fb36021c-e61e-4ce3-949b-fc11cc4d06ca">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Short narration of your problem" required></textarea>
+        <div class="modal-actions">
+          <button type="button" id="closeModal">Cancel</button>
+          <button type="submit">Send</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -91,6 +167,24 @@
           el.target = "_blank";
         }
       });
+    });
+
+    // Mailbox modal open/close
+    const modal = document.getElementById("mailboxModal");
+    ["mailbox", "m-mailbox"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          modal.classList.add("active");
+        });
+      }
+    });
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modal.classList.remove("active");
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("active");
     });
   </script>
 </body>
