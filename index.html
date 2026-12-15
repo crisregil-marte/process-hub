@@ -5,53 +5,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Process Apostle — Virtual Office</title>
   <style>
-    html { background: #000; }
-    body { margin: 0; background: #000; width: 100%; overflow-x: auto; }
-    .hub { position: relative; width: 100%; }
-    .hub img { width: 100%; display: block; }
-    .hotspot {
-      position: absolute;
-      cursor: pointer;
-      background: rgba(255,255,255,0.001);
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      font-family: system-ui, sans-serif;
     }
 
-    /* Hotspot percentages */
-    .mailbox { left: 21.5%; top: 42%; width: 7.5%; height: 21%; }
-    .sign    { left: 37%;   top: 25%; width: 25%;  height: 11%; }
-    .phone   { left: 53.5%; top: 49%; width: 7%;   height: 11%; }
-    .door    { left: 73%;   top: 17%; width: 17%;  height: 70%; }
+    /* Full-screen background */
+    body {
+      background: url("office.jpg") center center / cover no-repeat fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 0;
+    }
 
-    /* Mobile floating dock — hidden on desktop/tablet */
-    .mobile-dock { display: none; }
+    /* Centered 2x2 artifact grid */
+    .hub-grid {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      padding: 24px;
+      max-width: 720px;
+      margin: 0 auto;
+      align-content: center;
+      justify-items: center;
+    }
 
-    @media (max-width: 900px) {
-      .hub { width: 900px; min-width: 900px; }
+    .artifact {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 16px;
+      transition: transform 0.15s ease, background 0.15s ease;
+      width: 100%;
+    }
+    .artifact:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.06);
+    }
 
-      .mobile-dock {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        position: absolute;
-        bottom: 24px;
-        left: 50%;
-        transform: translateX(-50%);
-        gap: 12px;
-        background: rgba(0, 0, 0, 0.78);
-        padding: 12px;
-        border-radius: 24px;
-        z-index: 9999;
+    .artifact img {
+      width: 100%;
+      max-width: 170px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.6));
+    }
+
+    .artifact span {
+      margin-top: 10px;
+      color: #f0e6d2;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(240, 230, 210, 0.2);
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 500px) {
+      .hub-grid {
+        gap: 16px;
+        padding: 16px;
       }
-      .mobile-dock a {
-        display: block;
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        overflow: hidden;
-        border: 1px solid rgba(255,255,255,0.3);
+      .artifact img {
+        max-width: 130px;
       }
-      .mobile-dock a img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+      .artifact span {
+        font-size: 13px;
       }
     }
 
@@ -75,7 +114,6 @@
       width: 100%;
       max-width: 420px;
       padding: 20px;
-      font-family: system-ui, sans-serif;
     }
     .modal-box h2 {
       margin: 0 0 12px;
@@ -85,7 +123,6 @@
     .modal-box input,
     .modal-box textarea {
       width: 100%;
-      box-sizing: border-box;
       margin-bottom: 12px;
       padding: 10px;
       background: #0f0f0f;
@@ -116,21 +153,27 @@
   </style>
 </head>
 <body>
-  <div class="hub">
-    <img src="office.jpg" alt="Process Apostle Virtual Office">
 
-    <a class="hotspot mailbox" id="mailbox" href="#" title="Email"></a>
-    <a class="hotspot sign"    id="sign"    href="#" title="Chat"></a>
-    <a class="hotspot phone"   id="phone"   href="#" title="Audio call"></a>
-    <a class="hotspot door"    id="door"    href="#" title="Video call"></a>
+  <div class="hub-grid">
+    <a class="artifact" id="mailbox" href="#" title="Send Mail">
+      <img src="icon-mailbox.png" alt="Mailbox">
+      <span>Send Mail</span>
+    </a>
 
-    <!-- Mobile quick-access dock -->
-    <div class="mobile-dock">
-      <a id="m-mailbox" href="#" title="Email"><img src="icon-mailbox.png" alt="Mailbox"></a>
-      <a id="m-sign"    href="#" title="Chat"><img src="icon-sign.png"    alt="Chat"></a>
-      <a id="m-phone"   href="#" title="Audio call"><img src="icon-phone.png"   alt="Phone"></a>
-      <a id="m-door"    href="#" title="Video call"><img src="icon-door.png"    alt="Door"></a>
-    </div>
+    <a class="artifact" id="sign" href="#" title="Live Chat">
+      <img src="icon-sign.png" alt="Sign">
+      <span>Live Chat</span>
+    </a>
+
+    <a class="artifact" id="phone" href="#" title="Voice Call">
+      <img src="icon-phone.png" alt="Phone">
+      <span>Voice Call</span>
+    </a>
+
+    <a class="artifact" id="door" href="#" title="Video Room">
+      <img src="icon-door.png" alt="Door">
+      <span>Video Room</span>
+    </a>
   </div>
 
   <!-- Mailbox modal -->
@@ -150,7 +193,7 @@
     </div>
   </div>
 
-   <script>
+  <script>
     const endpoints = {
       mailbox: "#",
       sign:    "#",
@@ -159,25 +202,17 @@
     };
 
     Object.entries(endpoints).forEach(([id, url]) => {
-      const desk = document.getElementById(id);
-      const mob  = document.getElementById("m-" + id);
-      [desk, mob].forEach(el => {
-        if (el && url && url !== "#") {
-          el.href = url;
-          el.target = "_blank";
-        }
-      });
+      const el = document.getElementById(id);
+      if (el && url && url !== "#") {
+        el.href = url;
+        el.target = "_blank";
+      }
     });
 
     const modal = document.getElementById("mailboxModal");
-    ["mailbox", "m-mailbox"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener("click", (e) => {
-          e.preventDefault();
-          modal.classList.add("active");
-        });
-      }
+    document.getElementById("mailbox").addEventListener("click", (e) => {
+      e.preventDefault();
+      modal.classList.add("active");
     });
     document.getElementById("closeModal").addEventListener("click", () => {
       modal.classList.remove("active");
@@ -186,6 +221,5 @@
       if (e.target === modal) modal.classList.remove("active");
     });
   </script>
-
 </body>
 </html>
