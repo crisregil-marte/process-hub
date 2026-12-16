@@ -37,7 +37,7 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      gap: 28px;
+      gap: 20px;
     }
 
     /* Static "Sign" layer — warm engraved wood theme */
@@ -65,6 +65,26 @@
       color: #c9a978;
       text-transform: uppercase;
       opacity: 0.9;
+    }
+
+    /* Public Notice Banner */
+    .notice-banner {
+      cursor: pointer;
+      padding: 6px 18px;
+      border-radius: 20px;
+      background: rgba(62, 43, 26, 0.9);
+      border: 1px solid rgba(196, 154, 98, 0.5);
+      color: #e8cfa3;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .notice-banner:hover {
+      transform: translateY(-2px);
+      background: rgba(90, 62, 38, 0.95);
     }
 
     /* 3 artifacts: 1x3 on PC/tablet */
@@ -117,7 +137,7 @@
 
     /* Phone: 2+1 layout */
     @media (max-width: 600px) {
-      .hub-wrap { gap: 20px; padding: 16px; }
+      .hub-wrap { gap: 16px; padding: 16px; }
       .sign-header { padding: 12px 20px; }
       .hub-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -126,7 +146,6 @@
       }
       .artifact img { max-width: 120px; }
       .artifact span { font-size: 13px; padding: 4px 10px; }
-      /* Center the 3rd artifact (Door) on second row */
       .artifact:nth-child(3) {
         grid-column: 1 / -1;
         justify-self: center;
@@ -192,14 +211,66 @@
       color: #fff;
     }
 
+    /* Public Notice Paper Popup */
+    .paper-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 10001;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .paper-modal.active { display: flex; }
+
+    .paper-sheet {
+      position: relative;
+      background: #f4ece1;
+      color: #2a1f14;
+      width: 100%;
+      max-width: 440px;
+      padding: 28px 24px 24px;
+      border-radius: 4px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.7), inset 0 0 40px rgba(180,140,90,0.15);
+      font-family: Georgia, 'Times New Roman', serif;
+      border: 1px solid #c9a978;
+    }
+    .paper-sheet h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #5a3d24;
+      border-bottom: 1px solid rgba(90,61,36,0.25);
+      padding-bottom: 8px;
+    }
+    .paper-sheet p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .paper-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      line-height: 1;
+      color: #5a3d24;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .paper-close:hover { color: #000; }
+
     /* Prevent Tawk bubble flash */
     #tawk-bubble-container,
     .tawk-min-container,
     #tawkchat-minified-wrapper {
       display: none !important;
     }
-  </style>
-
   </style>
 </head>
 <body>
@@ -210,6 +281,9 @@
       <h1>Process Apostle</h1>
       <p>Virtual Office</p>
     </div>
+
+    <!-- Public Notice Banner -->
+    <div class="notice-banner" id="noticeBanner">Public Notice</div>
 
     <!-- 3 Functional Artifacts -->
     <div class="hub-grid">
@@ -247,10 +321,20 @@
     </div>
   </div>
 
+  <!-- Public Notice Paper Popup -->
+  <div class="paper-modal" id="paperModal">
+    <div class="paper-sheet">
+      <button class="paper-close" id="closePaper" aria-label="Close">&times;</button>
+      <h3>Public Notice</h3>
+      <p>Live Chat unattended? Use Send Mail to leave a message.
+Video Room is by appointment only.</p>
+    </div>
+  </div>
+
   <script>
     const endpoints = {
       mailbox: "#",
-      phone:   "#",   // Live Chat (Intergram) wired later
+      phone:   "#",
       door:    "https://meet.jit.si/a9f3c2e1-7b4d-4e8a-9c1f-2d5e6f7a8b9c"
     };
 
@@ -273,14 +357,27 @@
     modal.addEventListener("click", (e) => {
       if (e.target === modal) modal.classList.remove("active");
     });
- // Open Tawk.to chat when phone artifact is clicked
+
+    // Open Tawk.to chat when phone artifact is clicked
     document.getElementById("phone").addEventListener("click", (e) => {
       e.preventDefault();
       if (window.Tawk_API && window.Tawk_API.maximize) {
         window.Tawk_API.maximize();
       }
     });
-  </script> 
+
+    // Public Notice paper popup
+    const paperModal = document.getElementById("paperModal");
+    document.getElementById("noticeBanner").addEventListener("click", () => {
+      paperModal.classList.add("active");
+    });
+    document.getElementById("closePaper").addEventListener("click", () => {
+      paperModal.classList.remove("active");
+    });
+    paperModal.addEventListener("click", (e) => {
+      if (e.target === paperModal) paperModal.classList.remove("active");
+    });
+  </script>
 
   <script>
     var Tawk_API = Tawk_API || {};
@@ -302,7 +399,5 @@
   })();
   </script>
   <!--End of Tawk.to Script-->
-</body>
-</html>
 </body>
 </html>
