@@ -37,7 +37,7 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      gap: 20px;
+      gap: 18px;
     }
 
     /* Static "Sign" layer — warm engraved wood theme */
@@ -65,26 +65,6 @@
       color: #c9a978;
       text-transform: uppercase;
       opacity: 0.9;
-    }
-
-    /* Public Notice Banner */
-    .notice-banner {
-      cursor: pointer;
-      padding: 6px 18px;
-      border-radius: 20px;
-      background: rgba(62, 43, 26, 0.9);
-      border: 1px solid rgba(196, 154, 98, 0.5);
-      color: #e8cfa3;
-      font-family: system-ui, sans-serif;
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .notice-banner:hover {
-      transform: translateY(-2px);
-      background: rgba(90, 62, 38, 0.95);
     }
 
     /* 3 artifacts: 1x3 on PC/tablet */
@@ -123,21 +103,41 @@
 
     .artifact span {
       margin-top: 10px;
-      color: #f0e6d2;
+      color: #f4e8d1;
       font-family: system-ui, sans-serif;
       font-size: 15px;
       font-weight: 500;
       letter-spacing: 0.5px;
       text-align: center;
-      background: rgba(30, 20, 12, 0.75);
+      background: rgba(42, 29, 17, 0.82);
       padding: 5px 14px;
       border-radius: 20px;
-      border: 1px solid rgba(196, 154, 98, 0.3);
+      border: 1px solid rgba(196, 154, 98, 0.35);
+    }
+
+    /* Public Notice Banner (now below artifacts) */
+    .notice-banner {
+      cursor: pointer;
+      padding: 6px 18px;
+      border-radius: 20px;
+      background: rgba(54, 37, 22, 0.88);
+      border: 1px solid rgba(196, 154, 98, 0.45);
+      color: #e8cfa3;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .notice-banner:hover {
+      transform: translateY(-2px);
+      background: rgba(86, 59, 36, 0.95);
     }
 
     /* Phone: 2+1 layout */
     @media (max-width: 600px) {
-      .hub-wrap { gap: 16px; padding: 16px; }
+      .hub-wrap { gap: 14px; padding: 16px; }
       .sign-header { padding: 12px 20px; }
       .hub-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -211,7 +211,7 @@
       color: #fff;
     }
 
-    /* Public Notice Paper Popup */
+    /* Public Notice Paper Popup — warm parchment off-white */
     .paper-modal {
       display: none;
       position: fixed;
@@ -226,15 +226,15 @@
 
     .paper-sheet {
       position: relative;
-      background: #f4ece1;
-      color: #2a1f14;
+      background: #e9decb;
+      color: #2b2015;
       width: 100%;
       max-width: 440px;
       padding: 28px 24px 24px;
       border-radius: 4px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.7), inset 0 0 40px rgba(180,140,90,0.15);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.7), inset 0 0 50px rgba(160,120,75,0.22);
       font-family: Georgia, 'Times New Roman', serif;
-      border: 1px solid #c9a978;
+      border: 1px solid #b89362;
     }
     .paper-sheet h3 {
       margin: 0 0 12px;
@@ -282,19 +282,16 @@
       <p>Virtual Office</p>
     </div>
 
-    <!-- Public Notice Banner -->
-    <div class="notice-banner" id="noticeBanner">Public Notice</div>
-
-    <!-- 3 Functional Artifacts -->
+    <!-- 3 Functional Artifacts (Phone first, Mailbox second, Door third) -->
     <div class="hub-grid">
-      <a class="artifact" id="mailbox" href="#" title="Send Mail">
-        <img src="icon-mailbox.png" alt="Mailbox">
-        <span>Send Mail</span>
-      </a>
-
       <a class="artifact" id="phone" href="#" title="Live Chat">
         <img src="icon-phone.png" alt="Phone">
         <span>Live Chat</span>
+      </a>
+
+      <a class="artifact" id="mailbox" href="#" title="Send Mail">
+        <img src="icon-mailbox.png" alt="Mailbox">
+        <span>Send Mail</span>
       </a>
 
       <a class="artifact" id="door" href="#" title="Video Room">
@@ -302,6 +299,9 @@
         <span>Video Room</span>
       </a>
     </div>
+
+    <!-- Public Notice Banner (below artifacts) -->
+    <div class="notice-banner" id="noticeBanner">Public Notice</div>
   </div>
 
   <!-- Mailbox modal -->
